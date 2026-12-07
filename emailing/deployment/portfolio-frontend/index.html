@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio News Daily Report</title>
+  <style>
+    body { background: #f6f8fa; color: #18252f; font: 1rem/1.5 system-ui, sans-serif; margin: 0; }
+    main { max-width: 34rem; margin: 10vh auto; padding: 0 1.25rem; }
+    h1 { font-size: clamp(1.2rem, 5vw, 2rem); margin: 0 0 1.25rem; }
+    form { background: white; border: 1px solid #d8e0e8; border-radius: .5rem; margin-top: 1rem; padding: 1.25rem; }
+    label { display: grid; gap: .25rem; margin-bottom: .75rem; }
+    input, button, select { font: inherit; border: 1px solid #8796a3; border-radius: .35rem; padding: .45rem .7rem; }
+    button { background: white; color: #18252f; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: wait; }
+    #manage { background: #243b53; border-color: #243b53; color: white; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    #status { margin: .8rem 0 0; }
+    #status:empty { display: none; }
+  </style>
+  <script src="/subscriptions.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Portfolio News Daily Report</h1>
+    <button id="manage" type="button" aria-controls="management" aria-expanded="false">Manage subscriptions</button>
+    <section id="management" hidden>
+      <form id="verification" method="post" hidden>
+        <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <button type="submit">Send verification link</button>
+      </form>
+      <form id="subscription" method="post" hidden novalidate>
+        <p id="account"></p>
+        <label>Subscriptions<select id="subscriptions"></select></label>
+        <div class="actions">
+          <button type="button" id="previous" hidden>Previous</button>
+          <button type="button" id="next" hidden>Next</button>
+        </div>
+        <label>Ticker<input name="ticker" required maxlength="32"></label>
+        <label>Name<input name="username" required maxlength="200"></label>
+        <div class="actions">
+          <button type="submit" value="POST">Add</button>
+          <button type="submit" value="PUT" disabled>Save</button>
+          <button type="submit" value="DELETE" disabled>Delete</button>
+          <button type="button" id="sign-out">Sign out</button>
+        </div>
+      </form>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+</body>
+</html>
