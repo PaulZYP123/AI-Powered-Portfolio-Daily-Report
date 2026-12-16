@@ -1,0 +1,25 @@
+# Local credentials and environment files
+.env
+.env.*
+*.env
+*.connection.json
+*.pem
+*.key
+!.env.example
+
+# Local deployment files and runtime state
+backend/.ses-sender
+backend/*/deployment/
+*.service
+*.timer
+backend/apache-hive/conf/
+backend/apache-hive/setup-hive.sh
+backend/apache-hive/hive-site.xml
+
+# Local Python environments and runtime data
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log

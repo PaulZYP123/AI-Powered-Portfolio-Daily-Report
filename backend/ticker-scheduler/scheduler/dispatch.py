@@ -12,7 +12,7 @@ from aiokafka import AIOKafkaProducer
 from aiokafka.errors import KafkaError
 
 LOG = logging.getLogger('ticker-scheduler')
-CONFIG = Path(__file__).resolve().parents[2] / 'rds-databases' / 'user_stocks.connection.json'
+CONFIG = Path(__file__).resolve().parents[2] / 'rds-databases/user_stocks.connection.json'
 SQL = """SELECT COALESCE(json_agg(ticker ORDER BY ticker), '[]'::json)
 FROM (SELECT DISTINCT upper(btrim(ticker)) AS ticker
       FROM public.user_stocks WHERE btrim(ticker) <> '') AS tickers;"""

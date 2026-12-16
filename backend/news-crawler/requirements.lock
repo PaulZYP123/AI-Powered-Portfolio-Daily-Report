@@ -1,4 +1,4 @@
-# Exact dependency versions verified on equity-dev with Python 3.11.
+# Exact dependency versions verified with Python 3.11.
 aiokafka==0.15.0
 annotated-doc==0.0.5
 annotated-types==0.8.0

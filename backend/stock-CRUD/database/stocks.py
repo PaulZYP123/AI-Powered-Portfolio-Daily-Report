@@ -10,7 +10,7 @@ from psycopg.rows import dict_row
 class StocksRepository:
     async def query(self, statement, parameters=(), *, many=False):
         config = json.loads(Path(os.environ.get(
-            'STOCK_CRUD_DB_CONFIG', Path(__file__).resolve().parents[2] / 'rds-databases' / 'stock_crud.connection.json'
+            'STOCK_CRUD_DB_CONFIG', Path(__file__).resolve().parents[2] / 'rds-databases/stock_crud.connection.json'
         )).read_text())
         connection = await psycopg.AsyncConnection.connect(
             **config, connect_timeout=5, options='-c statement_timeout=10000', row_factory=dict_row)

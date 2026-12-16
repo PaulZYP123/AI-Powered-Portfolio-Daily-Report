@@ -1,0 +1,8 @@
+config/
+.venv/
+__pycache__/
+*.log
+state/
+data/
+metastore/
+warehouse/

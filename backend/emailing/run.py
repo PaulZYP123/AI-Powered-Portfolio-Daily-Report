@@ -2,6 +2,7 @@
 
 import argparse
 import logging
+import os
 from pathlib import Path
 
 from .delivery_state import open_delivery_state, record_delivery, unsent_results
@@ -54,9 +55,15 @@ def main():
     mode.add_argument("--send", action="store_true", help="Send digests to subscriber addresses")
     parser.add_argument("--recipient", help="Restrict digests to this exact watchlist email address")
     parser.add_argument("--region", default="ca-central-1")
-    parser.add_argument("--from-address", default="reports@example.com")
+    parser.add_argument("--from-address", default=os.getenv("EMAIL_VERIFICATION_SENDER"))
     parser.add_argument("--state-dir", type=Path, default=Path(__file__).resolve().parent / ".state")
     args = parser.parse_args()
+    if (args.send or args.simulator) and not args.from_address:
+        sender_file = Path(__file__).resolve().parents[1] / ".ses-sender"
+        if sender_file.is_file():
+            args.from_address = sender_file.read_text().strip()
+        if not args.from_address:
+            parser.error("Configure a verified SES sender with --from-address")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
     try:

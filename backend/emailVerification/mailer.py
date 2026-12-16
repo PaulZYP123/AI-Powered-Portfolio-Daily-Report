@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import subprocess
+from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 
@@ -14,8 +15,15 @@ def send_verification_email(recipient, url):
     body = (f'Open this link to verify your email and manage your stock subscriptions:\n\n{url}\n\n'
             'This link expires in 30 minutes and can only be used once. '
             'If you did not request it, you can ignore this email.')
+    sender = os.getenv('EMAIL_VERIFICATION_SENDER')
+    if not sender:
+        try:
+            sender = (Path(__file__).resolve().parents[1] / '.ses-sender').read_text().strip()
+        except OSError:
+            LOG.error('Configure EMAIL_VERIFICATION_SENDER before sending verification links')
+            return False
     payload = {
-        'FromEmailAddress': os.environ.get('EMAIL_VERIFICATION_SENDER', 'reports@example.com'),
+        'FromEmailAddress': sender,
         'Destination': {'ToAddresses': [recipient]},
         'Content': {'Simple': {
             'Subject': {'Data': 'Verify your email for Portfolio News Daily Report', 'Charset': 'UTF-8'},

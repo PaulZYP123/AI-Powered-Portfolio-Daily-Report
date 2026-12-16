@@ -16,7 +16,7 @@ class ResultStorageError(RuntimeError):
 async def save_result(ticker: str, completed_at: datetime, opinion: dict, *, job_id: UUID | None = None) -> None:
     try:
         config = json.loads(Path(os.environ.get(
-            'RESULTS_DB_CONFIG', Path(__file__).resolve().parents[2] / 'rds-databases' / 'results.connection.json'
+            'RESULTS_DB_CONFIG', Path(__file__).resolve().parents[2] / 'rds-databases/results.connection.json'
         )).read_text())
         # Explicitly parameterized; no article payloads, reasoning or provider metadata.
         async with asyncio.timeout(15):

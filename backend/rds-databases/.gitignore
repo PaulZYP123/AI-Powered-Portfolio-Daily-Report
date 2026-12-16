@@ -1,8 +1,5 @@
 *
 !.gitignore
 !README.md
-!provision.py
-!configure.py
-!create_tables.py
 !user_stocks.sql
 !results.sql
