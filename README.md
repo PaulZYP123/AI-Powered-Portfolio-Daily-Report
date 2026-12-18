@@ -1,18 +1,24 @@
 # AI-Powered Portfolio Daily Report
 
-## Architecture
+See the [V2 architecture](docs/V2/Architecture.md) for data flows and diagrams.
 
-1. The [web app](frontend/) verifies the subscriber’s email and lets them manage their watchlist. The watchlist API stores one PostgreSQL row per `(userid, ticker)` in Amazon RDS.
-2. The scheduler reads all watchlists and dispatches each distinct ticker once. The crawler collects Google News RSS headlines and uses Redis to deduplicate them.
-3. In V2, the encoder converts headlines to vectors so the crawler can group related stories. The language model uses those stories and recent history from Hive to generate a summary and sentiment rating. The crawler saves the result in RDS.
-4. The digest worker groups subscriptions by email, sends reports through Amazon SES and tracks delivery in SQLite. The warehouse loader writes historical data to Hive for future analysis.
+## Services
 
-### Repository layout
-
-| Directory | Contents |
+| Location | Purpose |
 | --- | --- |
-| `frontend/` | Subscription page and browser requests |
-| `backend/services/` | `emailVerification`, `stock-CRUD`, `ticker-scheduler`, `crawler`, `encoder`, `emailing` and `warehouse-loader` |
-| `backend/databases/` | PostgreSQL schemas, Redis configuration, Hive tables and SQLite state |
-| `backend/test/` | Cross-service checks and manual test instructions |
-| `docs/` | [V1 architecture](docs/V1/Architecture.md) and [V2 pipeline diagrams](docs/V2/Architecture.md) |
+| `backend/services/emailVerification/` | Verifies email addresses and manages sign-in sessions. |
+| `backend/services/stock-CRUD/` | Manages watchlist subscriptions. |
+| `backend/services/ticker-scheduler/` | Schedules news collection once per distinct ticker. |
+| `backend/services/crawler/` | Collects news, groups related headlines and generates sentiment summaries. |
+| `backend/services/encoder/` | Converts headlines into vectors for clustering. |
+| `backend/services/emailing/` | Sends daily portfolio digests. |
+| `backend/services/warehouse-loader/` | Loads historical data into Hive. |
+
+## Databases
+
+| Location | Purpose |
+| --- | --- |
+| `backend/databases/rds-databases/` | PostgreSQL on Amazon RDS stores watchlists and analysis results. |
+| `backend/databases/redis/` | Redis caches news and tracks duplicate headlines. |
+| `backend/databases/apache-hive/` | Apache Hive stores historical sentiment and stock returns. |
+| `backend/databases/sqlite/` | SQLite tracks email deliveries and browser sessions. |
