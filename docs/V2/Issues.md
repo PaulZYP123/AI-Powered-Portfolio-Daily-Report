@@ -10,8 +10,6 @@ Requiring an exact ticker match can admit unrelated headlines such as “CAT app
 
 ## 3. Unsupported claims can pass validation (manual test issue 4)
 
-**Open · High priority**
-
 A test summary passed validation because it quoted real headlines, even though none supported its claims about an acquisition and a dividend increase. Such claims can reach readers in the daily digest.
 
 ## 4. Publisher aliases can inflate cluster scores
